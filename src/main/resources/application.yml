@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: webhook-processor
+  datasource:
+    url: jdbc:sqlite:webhook.db
+    driver-class-name: org.sqlite.JDBC
+    username: 
+    password: 
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+logging:
+  level:
+    root: INFO
+    com.example.webhookprocessor: DEBUG

@@ -37,7 +37,7 @@ class IdempotencyServiceTest {
 
     @Test
     fun `checkAndRegister returns AlreadyProcessed when status is DONE`() {
-        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED, accountKey = "key1", payload = "{}", status = EventStatus.DONE)
+        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED.name, accountKey = "key1", payload = "{}", status = EventStatus.DONE)
         every { eventRepository.findByEventId(eventId) } returns existingEvent
 
         val result = idempotencyService.checkAndRegister(eventId, request)
@@ -48,7 +48,7 @@ class IdempotencyServiceTest {
 
     @Test
     fun `checkAndRegister returns InProgress when status is PROCESSING`() {
-        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED, accountKey = "key1", payload = "{}", status = EventStatus.PROCESSING)
+        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED.name, accountKey = "key1", payload = "{}", status = EventStatus.PROCESSING)
         every { eventRepository.findByEventId(eventId) } returns existingEvent
 
         val result = idempotencyService.checkAndRegister(eventId, request)
@@ -58,7 +58,7 @@ class IdempotencyServiceTest {
 
     @Test
     fun `checkAndRegister returns PreviouslyFailed when status is FAILED`() {
-        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED, accountKey = "key1", payload = "{}", status = EventStatus.FAILED, errorMessage = "Error")
+        val existingEvent = Event(eventId = eventId, eventType = EventType.EMAIL_FORWARDING_CHANGED.name, accountKey = "key1", payload = "{}", status = EventStatus.FAILED, errorMessage = "Error")
         every { eventRepository.findByEventId(eventId) } returns existingEvent
 
         val result = idempotencyService.checkAndRegister(eventId, request)

@@ -11,7 +11,7 @@ class AccountTest {
     fun `should create account with default status ACTIVE`() {
         val account = Account(accountKey = "key1", email = "test@example.com")
         
-        assertEquals(AccountStatus.ACTIVE, account.status)
+        assertEquals(AccountStatus.ACTIVE.name, account.status)
         assertEquals("key1", account.accountKey)
         assertNotNull(account.createdAt)
         assertNotNull(account.updatedAt)
@@ -47,16 +47,16 @@ class AccountTest {
         
         account.markAsDeleted()
         
-        assertEquals(AccountStatus.DELETED, account.status)
+        assertEquals(AccountStatus.DELETED.name, account.status)
         assertTrue(account.updatedAt.isAfter(account.createdAt) || account.updatedAt == account.createdAt) // Depending on precision
     }
 
     @Test
     fun `should mark as APPLE_DELETED`() {
         val account = Account(accountKey = "key1", email = "test@example.com")
+        val eventType = "MAIN_ACCOUNT_DELETED"
+        account.markAsAppleDeleted(eventType)
         
-        account.markAsAppleDeleted()
-        
-        assertEquals(AccountStatus.APPLE_DELETED, account.status)
+        assertEquals(AccountStatus.fromString(eventType), account.status)
     }
 }

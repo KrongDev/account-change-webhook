@@ -37,10 +37,10 @@ class AccountService(
     }
 
     @Transactional
-    fun markAppleDeleted(accountKey: String) {
+    fun markAppleDeleted(accountKey: String, eventType: String) {
         val account = accountRepository.findByAccountKey(accountKey) 
              ?: throw NoSuchElementException("Account not found with key: $accountKey")
-        account.markAsAppleDeleted()
+        account.markAsAppleDeleted(eventType)
         accountRepository.save(account)
     }
 }

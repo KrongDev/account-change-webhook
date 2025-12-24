@@ -16,9 +16,8 @@ class Account(
     @Column(nullable = false)
     var email: String,
 
-    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    var status: AccountStatus = AccountStatus.ACTIVE,
+    var status: String = AccountStatus.ACTIVE.name,
 
     @Column(name = "created_at", nullable = false)
     val createdAt: LocalDateTime = LocalDateTime.now(),
@@ -35,12 +34,12 @@ class Account(
     }
 
     fun markAsDeleted() {
-        this.status = AccountStatus.DELETED
+        this.status = AccountStatus.DELETED.name
         this.updatedAt = LocalDateTime.now()
     }
 
-    fun markAsAppleDeleted() {
-        this.status = AccountStatus.APPLE_DELETED
+    fun markAsAppleDeleted(eventType: String) {
+        this.status = AccountStatus.fromString(eventType)
         this.updatedAt = LocalDateTime.now()
     }
 }

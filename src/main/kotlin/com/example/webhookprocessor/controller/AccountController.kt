@@ -23,7 +23,7 @@ class AccountController(
             AccountResponse(
                 accountKey = account.accountKey,
                 email = account.email,
-                status = account.status.name,
+                status = account.status,
                 createdAt = account.createdAt.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
                 updatedAt = account.updatedAt.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
             )

@@ -4,13 +4,9 @@ import com.example.webhookprocessor.domain.entity.Event
 import com.example.webhookprocessor.domain.model.EventStatus
 import com.example.webhookprocessor.domain.model.EventType
 import com.example.webhookprocessor.repository.EventRepository
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.mockk.*
-import io.mockk.impl.annotations.InjectMockKs
-import io.mockk.impl.annotations.MockK
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
 class EventProcessingServiceTest {
@@ -28,7 +24,7 @@ class EventProcessingServiceTest {
         
         val event = Event(
             eventId = eventId,
-            eventType = EventType.EMAIL_FORWARDING_CHANGED,
+            eventType = EventType.EMAIL_FORWARDING_CHANGED.name,
             accountKey = "acc-1",
             payload = payload,
             status = EventStatus.RECEIVED
@@ -58,7 +54,7 @@ class EventProcessingServiceTest {
 
         val event = Event(
             eventId = eventId,
-            eventType = EventType.ACCOUNT_DELETED,
+            eventType = EventType.ACCOUNT_DELETED.name,
             accountKey = "acc-2",
             payload = payload,
             status = EventStatus.RECEIVED

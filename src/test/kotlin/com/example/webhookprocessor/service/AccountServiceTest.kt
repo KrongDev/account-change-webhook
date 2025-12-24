@@ -34,7 +34,7 @@ class AccountServiceTest {
 
         assertEquals("key1", result.accountKey)
         assertEquals("new@test.com", result.email)
-        assertEquals(AccountStatus.ACTIVE, result.status)
+        assertEquals(AccountStatus.ACTIVE.name, result.status)
         verify { accountRepository.save(any()) }
     }
 
@@ -75,12 +75,13 @@ class AccountServiceTest {
     @Test
     fun `markAppleDeleted should mark as apple deleted`() {
         val account = spyk(Account(accountKey = "key1", email = "test@test.com"))
+        val eventType = "MAIN_ACCOUNT_DELETED"
         every { accountRepository.findByAccountKey("key1") } returns account
         every { accountRepository.save(account) } returns account
 
-        accountService.markAppleDeleted("key1")
+        accountService.markAppleDeleted("key1", eventType)
 
-        verify { account.markAsAppleDeleted() }
+        verify { account.markAsAppleDeleted(eventType) }
         verify { accountRepository.save(account) }
     }
 }

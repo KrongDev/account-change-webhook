@@ -1,7 +1,6 @@
 package com.example.webhookprocessor.domain.entity
 
 import com.example.webhookprocessor.domain.model.EventStatus
-import com.example.webhookprocessor.domain.model.EventType
 import jakarta.persistence.*
 import java.time.LocalDateTime
 
@@ -14,9 +13,8 @@ class Event(
     @Column(name = "event_id", nullable = false, unique = true)
     val eventId: String,
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "event_type", nullable = false)
-    val eventType: EventType,
+    val eventType: String,
 
     @Column(name = "account_key", nullable = false)
     val accountKey: String,

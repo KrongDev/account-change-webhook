@@ -21,7 +21,7 @@ class InboxController(
         return ResponseEntity.ok(
             EventResponse(
                 eventId = event.eventId,
-                eventType = event.eventType.name,
+                eventType = event.eventType,
                 accountKey = event.accountKey,
                 status = event.status.name,
                 errorMessage = event.errorMessage,

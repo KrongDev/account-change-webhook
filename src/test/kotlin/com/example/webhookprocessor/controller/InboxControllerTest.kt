@@ -34,7 +34,7 @@ class InboxControllerTest {
 
     @Test
     fun `getEvent returns 200 and details when found`() {
-        val event = Event(eventId = "evt1", eventType = EventType.EMAIL_FORWARDING_CHANGED, accountKey = "k1", payload = "{}", status = EventStatus.DONE)
+        val event = Event(eventId = "evt1", eventType = EventType.EMAIL_FORWARDING_CHANGED.name, accountKey = "k1", payload = "{}", status = EventStatus.DONE)
         given(eventRepository.findByEventId("evt1")).willReturn(event)
 
         mockMvc.perform(get("/inbox/events/evt1")
@@ -55,7 +55,7 @@ class InboxControllerTest {
 
     @Test
     fun `triggerProcessing should process received events`() {
-        val event = Event(eventId = "evt1", eventType = EventType.EMAIL_FORWARDING_CHANGED, accountKey = "k1", payload = "{}", status = EventStatus.RECEIVED)
+        val event = Event(eventId = "evt1", eventType = EventType.EMAIL_FORWARDING_CHANGED.name, accountKey = "k1", payload = "{}", status = EventStatus.RECEIVED)
         given(eventRepository.findAllByStatus(EventStatus.RECEIVED)).willReturn(listOf(event))
         given(processingService.processEvent("evt1")).willReturn(com.example.webhookprocessor.service.ProcessingResult.Done)
 

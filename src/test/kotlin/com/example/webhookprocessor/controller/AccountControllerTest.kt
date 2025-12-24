@@ -27,7 +27,7 @@ class AccountControllerTest {
 
     @Test
     fun `getAccount returns 200 and account details when found`() {
-        val account = Account(accountKey = "k1", email = "t@t.com", status = AccountStatus.ACTIVE)
+        val account = Account(accountKey = "k1", email = "t@t.com", status = AccountStatus.ACTIVE.name)
         given(accountService.getAccount("k1")).willReturn(account)
 
         mockMvc.perform(get("/accounts/k1")

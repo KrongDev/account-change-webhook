@@ -35,8 +35,7 @@ class IdempotencyService(
         }
 
         // Create new event
-        val eventType = EventType.fromString(request.eventType) 
-            ?: throw IllegalArgumentException("Unknown event type: ${request.eventType}")
+        val eventType = EventType.fromString(request.eventType)
 
         val payloadJson = objectMapper.writeValueAsString(request)
 

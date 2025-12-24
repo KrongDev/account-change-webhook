@@ -40,9 +40,9 @@ class EventProcessingService(
 
         return try {
             when (event.eventType) {
-                EventType.EMAIL_FORWARDING_CHANGED -> processEmailForwardingChanged(event)
-                EventType.ACCOUNT_DELETED -> processAccountDeleted(event)
-                EventType.APPLE_ACCOUNT_DELETED -> processAppleAccountDeleted(event)
+                EventType.EMAIL_FORWARDING_CHANGED.toString() -> processEmailForwardingChanged(event)
+                EventType.ACCOUNT_DELETED.toString() -> processAccountDeleted(event)
+                else -> processAppleAccountDeleted(event)
             }
 
             event.status = EventStatus.DONE
@@ -80,7 +80,7 @@ class EventProcessingService(
 
     private fun processAppleAccountDeleted(event: Event) {
         try {
-            accountService.markAppleDeleted(event.accountKey)
+            accountService.markAppleDeleted(event.accountKey, event.eventType)
         } catch (e: NoSuchElementException) {
              logger.warn("Account not found for apple deletion: ${event.accountKey}")
         }
